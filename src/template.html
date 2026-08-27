@@ -29,7 +29,8 @@
   --night-tx:#8d8d8d;
   --night-tx-hi:#d2d2d2;
 
-  --shell:1359px;
+  --shell:1312px;
+  --gutter:64px;
   --r-lg:27.8px;
   --r-md:23.2px;
   --r-sm:13.9px;
@@ -37,7 +38,7 @@
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth;scroll-padding-top:82px;}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;}
@@ -58,7 +59,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
 .dark-scope :focus-visible{outline-color:var(--lime);}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 
-.shell{width:min(100% - 81px,var(--shell));margin-inline:auto;}
+.shell{width:min(100% - var(--gutter)*2,var(--shell));margin-inline:auto;}
 
 /* ---------- type ---------- */
 .display{
@@ -139,7 +140,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
 .burger span{display:block;width:19.7px;height:2px;background:#0b0b0b;box-shadow:0 -5.8px 0 #0b0b0b,0 5.8px 0 #0b0b0b;}
 
 /* ---------- hero ---------- */
-.hero{position:relative;margin-top:0;width:min(100% - 68px,1372px);margin-inline:auto;}
+.hero{position:relative;margin-top:0;width:min(100% - var(--gutter)*1.62,1336px);margin-inline:auto;}
 .hero__frame{
   position:relative;border-radius:37px;overflow:hidden;
   width:100%;                     /* pin the width, or min-height back-solves it via the ratio */
@@ -158,7 +159,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
   font-family:'Archivo',ui-sans-serif,system-ui,sans-serif;
   font-weight:800;font-stretch:84%;
   font-size:clamp(46.3px,6.6vw,97.2px);
-  line-height:1.29;letter-spacing:-.02em;color:var(--white);white-space:nowrap;
+  line-height:1.29;letter-spacing:-.02em;color:var(--white);
 }
 .hero__title i{font-style:italic;font-weight:500;}
 .hero__lede{margin-top:25.5px;max-width:584.6px;font-size:20.8px;line-height:1.39;color:rgba(255,255,255,.94);}
@@ -409,6 +410,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
   .lb__nav--prev{left:10px;} .lb__nav--next{right:10px;}
 }
 
+/* the footer is last; without trailing room it can't scroll to the top of a
+   tall viewport, so an anchor to it parks on the previous section instead */
+body::after{content:"";display:block;height:max(0px,calc(100svh - 860px));}
+
 /* ---------- footer ---------- */
 .footer{
   margin-block:16.2px 46.3px;
@@ -495,6 +500,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
   .footer__right{justify-items:start;}
 }
 @media (max-width:980px){
+  :root{--gutter:30px;}
   .nav{display:none;}
   .nav.is-open{
     display:flex;flex-direction:column;align-items:stretch;gap:4.6px;
@@ -514,17 +520,52 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
   .gear__cards,.quotes{grid-template-columns:1fr;}
   .card--hero{grid-column:auto;}
   .hero__frame{aspect-ratio:auto;min-height:0;}
-  .hero__copy{padding:64.8px 30.1px 370.4px;max-width:100%;}
-  .stats{left:25.5px;right:25.5px;width:auto;}
+  .hero__frame{display:block;}
+  .hero__copy{padding:46px 26px 26px;max-width:100%;}
+  .stats{position:static;width:auto;margin:0 26px 26px;}
   .panel ul{grid-template-columns:1fr;}
   .footer{padding:39.4px 27.8px 37px;}
   .footer__body{margin-top:55.6px;}
   .map{width:100%;}
 }
 @media (max-width:600px){
-  .plan__head{font-size:32.4px;}
-  .plan[data-open="true"] .plan__head{padding:25.5px 16.2px;}
-  .contact{flex-direction:column;gap:27.8px;}
+  :root{--gutter:20px;}
+  .section{padding-block:52px;}
+  .hero__frame{border-radius:24px;}
+  .hero__copy{padding:34px 20px 20px;}
+  .hero__lede{margin-top:16px;font-size:16px;}
+  .stats{margin:0 20px 20px;padding:10px;}
+  .stat img{width:54px;height:38px;}
+  .stat__n{font-size:19px;}
+  .stat__l{font-size:11px;}
+  .lede{font-size:17px;}
+  .courts__collage{margin-top:34px;}
+  .gear__cards,.gal__grid,.quotes{margin-top:34px;}
+  .plan__head{font-size:27px;padding:13px 1px;}
+  .plan[data-open="true"] .plan__head{font-size:19px;padding:20px 16px;}
+  .plans__meta{padding-bottom:24px;font-size:16px;}
+  .pricing__card{padding:16px;gap:30px;}
+  .panel{padding:20px 17px;}
+  .panel>p{font-size:19px;}
+  .price{margin-top:24px;}
+  .quote{padding:24px 22px 22px;}
+  .quote blockquote{font-size:18px;}
+  .footer{padding:26px 20px 28px;border-radius:20px;}
+  .footer__body{margin-top:34px;}
+  .socials{gap:24px;}
+  .signup{margin-top:34px;}
+  .signup input{padding-right:110px;}
+  .legal{gap:14px;}
+  .contact{flex-direction:column;gap:22px;}
+  .lb__x,.lb__nav{width:44px;height:44px;}
+  .map__chip{flex-direction:column;align-items:flex-start;gap:7px;padding:10px 12px;}
+  .map__addr{font-size:12px;}
+  .trust__row{flex-wrap:wrap;}
+  .trust__row h3{font-size:19px;}
+  .faces img{width:30px;height:30px;}
+  .trust__foot{margin-top:30px;}
+  .trust__n{font-size:42px;}
+  .trust__panel{padding:18px 18px 20px;}
 }
 </style>
 
@@ -559,9 +600,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
 
     <a class="btn btn--sm" href="#contact">
       <span class="btn__label">Contact us</span>
-      <span class="btn__go" aria-hidden="true">
-        <svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="2.1"><path d="M5.5 14.5 14.5 5.5M6.6 5.5H14.5V13.4"/></svg>
-      </span>
     </a>
 
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
@@ -821,49 +859,49 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
     <ul class="gal__grid">
         <figure class="shot">
           <button type="button" data-i="0" aria-label="Open photo: Clay season, centre court">
-            <img src="__IMG_GAL1__" alt="Clay season, centre court" loading="lazy" decoding="async">
+            <img src="__IMG_GAL1__" width="1000" height="666" alt="Clay season, centre court" loading="lazy" decoding="async">
           </button>
           <figcaption>Clay season, centre court</figcaption>
         </figure>
         <figure class="shot">
           <button type="button" data-i="1" aria-label="Open photo: Between games">
-            <img src="__IMG_GAL2__" alt="Between games" loading="lazy" decoding="async">
+            <img src="__IMG_GAL2__" width="720" height="960" alt="Between games" loading="lazy" decoding="async">
           </button>
           <figcaption>Between games</figcaption>
         </figure>
         <figure class="shot">
           <button type="button" data-i="2" aria-label="Open photo: Low and heavy off the forehand">
-            <img src="__IMG_GAL5__" alt="Low and heavy off the forehand" loading="lazy" decoding="async">
+            <img src="__IMG_GAL5__" width="720" height="960" alt="Low and heavy off the forehand" loading="lazy" decoding="async">
           </button>
           <figcaption>Low and heavy off the forehand</figcaption>
         </figure>
         <figure class="shot">
           <button type="button" data-i="3" aria-label="Open photo: Junior squad, Tuesday night">
-            <img src="__IMG_GAL4__" alt="Junior squad, Tuesday night" loading="lazy" decoding="async">
+            <img src="__IMG_GAL4__" width="1000" height="666" alt="Junior squad, Tuesday night" loading="lazy" decoding="async">
           </button>
           <figcaption>Junior squad, Tuesday night</figcaption>
         </figure>
         <figure class="shot">
           <button type="button" data-i="4" aria-label="Open photo: Coaching block, court 3">
-            <img src="__IMG_GAL3__" alt="Coaching block, court 3" loading="lazy" decoding="async">
+            <img src="__IMG_GAL3__" width="720" height="960" alt="Coaching block, court 3" loading="lazy" decoding="async">
           </button>
           <figcaption>Coaching block, court 3</figcaption>
         </figure>
         <figure class="shot">
           <button type="button" data-i="5" aria-label="Open photo: Warm-up, city courts">
-            <img src="__IMG_GAL7__" alt="Warm-up, city courts" loading="lazy" decoding="async">
+            <img src="__IMG_GAL7__" width="720" height="960" alt="Warm-up, city courts" loading="lazy" decoding="async">
           </button>
           <figcaption>Warm-up, city courts</figcaption>
         </figure>
         <figure class="shot">
           <button type="button" data-i="6" aria-label="Open photo: Basket drills at golden hour">
-            <img src="__IMG_GAL6__" alt="Basket drills at golden hour" loading="lazy" decoding="async">
+            <img src="__IMG_GAL6__" width="1000" height="666" alt="Basket drills at golden hour" loading="lazy" decoding="async">
           </button>
           <figcaption>Basket drills at golden hour</figcaption>
         </figure>
         <figure class="shot">
           <button type="button" data-i="7" aria-label="Open photo: Ball basket, court 2">
-            <img src="__IMG_GAL8__" alt="Ball basket, court 2" loading="lazy" decoding="async">
+            <img src="__IMG_GAL8__" width="820" height="820" alt="Ball basket, court 2" loading="lazy" decoding="async">
           </button>
           <figcaption>Ball basket, court 2</figcaption>
         </figure>
@@ -996,8 +1034,37 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
-  nav.addEventListener('click', function(e){
-    if (e.target.closest('a')) { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded','false'); }
+
+
+  /* ---- in-page links ----
+     Native anchor jumps land under the sticky header, and a target near the
+     end of the document (the footer) can't reach the top of the viewport at
+     all - the browser stops at max scroll and leaves the previous section
+     filling the screen. Scroll it ourselves and clamp to the document end. */
+  function headerH(){
+    var m=document.querySelector('.masthead');
+    return m ? m.getBoundingClientRect().height + 16 : 0;
+  }
+  function goTo(el){
+    var max=document.documentElement.scrollHeight - innerHeight;
+    var top=el.getBoundingClientRect().top + scrollY - headerH();
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({top:Math.max(0,Math.min(top,max)),behavior:reduce?'auto':'smooth'});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id=a.getAttribute('href');
+    if(id==='#'||id.length<2) return;
+    var el=document.querySelector(id);
+    if(!el) return;
+    e.preventDefault();
+    goTo(el);
+    history.replaceState(null,'',id);
+    if(nav.classList.contains('is-open')){
+      nav.classList.remove('is-open');
+      burger.setAttribute('aria-expanded','false');
+    }
   });
 
   /* ---- nav current-section highlight ---- */
@@ -1015,6 +1082,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
     targets.forEach(function(t){ if (t) io.observe(t); });
   }
   links.forEach(function(a){ a.addEventListener('click', function(){ mark(document.querySelector(a.getAttribute('href'))); }); });
+
+  var footer=document.getElementById('contact');
+  addEventListener('scroll', function(){
+    var r=footer.getBoundingClientRect();
+    if(r.top < innerHeight*0.6) mark(null);   // in the footer: nothing above is "current"
+  }, {passive:true});
 
   /* ---- plan accordion ---- */
   var plans = Array.prototype.slice.call(document.querySelectorAll('.plan'));
